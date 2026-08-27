@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BackupSync - Резервное копирование</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect x="4" y="4" width="32" height="32" rx="8" fill="#4F46E5"/>
+                    <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>BackupSync</h1>
+                <span class="version">v2.0</span>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="dot idle"></span>
+                <span id="statusText">Готов</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Панель настройки -->
+            <section class="config-panel">
+                <div class="config-row">
+                    <div class="input-group">
+                        <label for="sourceDir">📁 Исходная директория</label>
+                        <div class="input-with-button">
+                            <input type="text" id="sourceDir" placeholder="Путь к исходной папке" value="C:\Users\Public\Documents">
+                            <button class="btn btn-secondary browse-btn" data-target="sourceDir">Обзор</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="backupDir">💾 Директория бэкапа</label>
+                        <div class="input-with-button">
+                            <input type="text" id="backupDir" placeholder="Путь для сохранения бэкапа" value="D:\Backup">
+                            <button class="btn btn-secondary browse-btn" data-target="backupDir">Обзор</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="config-row options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="incremental">
+                        <span>Инкрементальный режим</span>
+                        <small>(копировать только изменённые файлы)</small>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="deleteFiles">
+                        <span>Синхронизировать с удалением</span>
+                        <small>(удалять файлы в бэкапе, которых нет в источнике)</small>
+                    </label>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="startBtn">
+                        ▶ Запустить бэкап
+                    </button>
+                    <button class="btn btn-danger" id="stopBtn" disabled>
+                        ■ Остановить
+                    </button>
+                    <button class="btn btn-secondary" id="clearBtn">
+                        ✕ Очистить лог
+                    </button>
+                </div>
+            </section>
+
+            <!-- Прогресс-бар -->
+            <section class="progress-section">
+                <div class="progress-header">
+                    <span id="progressLabel">Прогресс</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="statCopied">0</span>
+                        <span class="stat-label">Скопировано</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="statUpdated">0</span>
+                        <span class="stat-label">Обновлено</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="statDeleted">0</span>
+                        <span class="stat-label">Удалено</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="statSkipped">0</span>
+                        <span class="stat-label">Пропущено</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value error" id="statErrors">0</span>
+                        <span class="stat-label">Ошибки</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Лог -->
+            <section class="log-section">
+                <div class="log-header">
+                    <h3>📋 Лог операций</h3>
+                    <span id="logCount">0 записей</span>
+                </div>
+                <div class="log-container" id="logContainer">
+                    <div class="log-empty">Ожидание операций...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
